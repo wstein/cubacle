@@ -6,7 +6,8 @@ use cubacle::canonical::{canonical, schema_name};
 use cubacle::puzzle::Facelets;
 use serde::Serialize;
 
-/// `{"token": ..., "schema": "orbit64-Nxn-draft@1"}`.
+/// `{"token": ..., "schema": "orbit64-Nxn-draft@1"}`, or
+/// `orbit64-5x5-draft@2` for a 5×5.
 #[derive(Serialize)]
 pub(crate) struct Canonical {
     token: String,

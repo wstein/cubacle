@@ -94,9 +94,17 @@ pub fn canonical(cube: &Facelets) -> Result<Token, CanonError> {
     orbit64::encode(&cube).map(Token).map_err(CanonError::State)
 }
 
-/// The schema name stored with a canonical token: `orbit64-Nxn-draft@1`.
+/// The schema name stored with a canonical token.
+///
+/// Sizes other than 5 keep `orbit64-Nxn-draft@1`. A 5×5 identifier changed
+/// from the 43-character class-00 token to the 42-character framed V2 token,
+/// so new records use `orbit64-5x5-draft@2`. A token stored under draft@1
+/// is not readable; rebuild it with `canon` from the original cube.
 pub fn schema_name(size: usize) -> String {
-    format!("orbit64-{size}x{size}-draft@1")
+    match size {
+        5 => "orbit64-5x5-draft@2".into(),
+        _ => format!("orbit64-{size}x{size}-draft@1"),
+    }
 }
 
 /// The canonical token of a cube written as an Orbit64 V2 token, facelets in

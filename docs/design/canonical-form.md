@@ -19,11 +19,19 @@ there and this Rust code follows it. This paper explains the rule and records th
 Rust measurements. The shared conformance suite is `tests/canonical_vectors.txt`
 (17 token vectors, 76 facelet vectors and the pinned failures of the reference),
 checked by `canonical::tests::every_reference_vector_gives_the_reference_token`
-and `every_reference_failure_is_an_error`; Rust and the reference agree on all of them.
+and `every_reference_failure_is_an_error`. The tests use the v0.9.0 reference
+vectors for unchanged sizes and the pinned failure cases. The 5×5 rows are
+local V2-framed vectors derived from the same cube states: each expected token
+is `orbit64::encode` of that cube, not the v0.9.0 string, and no separate Flix
+V2 file produced them.
 The state token written by `convert`, and the canonical identifier, are the
-Orbit64 V2 color framed entry under `orbit64-Nxn-draft@1`. On every size
-except the 5×5×5 that string matches the older class-`00` token. A 5×5×5
-token is 42 characters.
+Orbit64 V2 color framed entry. Sizes other than 5 are stored as
+`orbit64-Nxn-draft@1`. A 5×5×5 identifier is 42 characters and is stored as
+`orbit64-5x5-draft@2`. On every size except the 5×5×5 that string matches the
+older class-`00` token. A record kept under `orbit64-5x5-draft@1` is the
+43-character token this command no longer reads. Rebuild it by running `canon`
+on the original cube (facelets, colors, or the scramble), not on the stored
+token.
 
 ## 1. Goal
 
@@ -154,11 +162,14 @@ loops are small constants times `n^2`), once or twice. Measured above.
 - **Mirror images are one class.** A chiral pattern and its mirror image have the
   same token, because the 48 symmetries include the mirrors. Telling them apart
   would need an order over the 24 rotations only; not tried.
-- **Stability.** The token depends on the Orbit64 slot convention
-  `orbit64-Nxn-draft@1` (see "Orbit64 slot numbering caveat"), on the sticker
-  order `URFDLB`, on the facelet geometry and on the URF corner. Any of
-  them changing renames every identifier; a stored identifier should carry the
-  convention name.
+- **Stability.** The token depends on the Orbit64 slot convention, on the sticker
+  order `URFDLB`, on the facelet geometry and on the URF corner. Sizes other
+  than 5 store that convention as `orbit64-Nxn-draft@1`. A 5×5×5 identifier is
+  the 42-character framed token and is stored as `orbit64-5x5-draft@2`. A
+  record kept under `orbit64-5x5-draft@1` is the 43-character token `canon` no
+  longer reads; rebuild it from the original cube. Any of these conventions
+  changing renames every identifier; a stored identifier should carry the
+  schema name.
 - **Unreachable states have no token.** Only reachable cubes are encoded; the
   error may be less exact than
   the usual `check` message for a recolored input.

@@ -2,7 +2,9 @@
 # Source: https://github.com/wstein/flix-orbit64, tag v0.9.0, test/TestCanonicalVectors.flix
 # (token and facelet vectors) and test/TestCanonical.flix (pinned error cases).
 # Copyright 2026 Werner Stein, Apache-2.0. Sizes other than 5 keep those tokens.
-# Size 5 rows are the color framed V2 tokens of the same cubes.
+# Size 5 rows are local V2-framed vectors of the same cubes. Each expected
+# token was rewritten here with `orbit64::encode`; it is not the v0.9.0 string,
+# and no separate Flix V2 file produced it.
 # Rows: 'token SIZE INPUT EXPECTED', 'facelets SIZE URFDLB-STICKERS EXPECTED',
 # 'fail SIZE URFDLB-STICKERS' (no canonical token exists), 'failtext TEXT' (unreadable input).
 token 2 AAAAA AAAAA
