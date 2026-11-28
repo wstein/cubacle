@@ -154,6 +154,19 @@ fn a_43_character_move_list_stays_moves() {
 }
 
 #[test]
+fn a_5x5_identifier_names_the_second_schema() {
+    let (ok, out, err) = cubacle(&["canon", "-v", "--size", "5", "-s", "R"]);
+    assert!(ok, "{err}");
+    assert!(out.contains("schema: orbit64-5x5-draft@2\n"), "{out}");
+    let (ok, json, err) = cubacle(&["canon", "--format", "json", "--size", "5", "-s", "R"]);
+    assert!(ok, "{err}");
+    assert!(
+        json.contains("\"schema\":\"orbit64-5x5-draft@2\""),
+        "{json}"
+    );
+}
+
+#[test]
 fn a_5x5_identifier_round_trips_through_stdin() {
     let (ok, token, err) = cubacle(&["canon", "-s", "R", "--size", "5"]);
     assert!(ok, "{err}");

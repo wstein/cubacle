@@ -67,6 +67,15 @@ async fn a_mirror_image_has_the_same_canonical_token_on_every_size() {
 }
 
 #[tokio::test]
+async fn a_5x5_canonical_token_uses_schema_draft_2() {
+    let (status, body) = call(post("/v1/convert", json!({"scramble": "R", "size": 5}))).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(body["canonical"]["schema"], "orbit64-5x5-draft@2");
+    assert_eq!(body["token"].as_str().unwrap().len(), 42);
+    assert_eq!(body["canonical"]["token"].as_str().unwrap().len(), 42);
+}
+
+#[tokio::test]
 async fn a_token_in_gives_its_canonical_token_out() {
     let (_, solved) = call(post("/v1/convert", json!({"cube": "AAAAAAAAAAAA"}))).await;
     assert_eq!(solved["canonical"]["token"], "AAAAAAAAAAAA");

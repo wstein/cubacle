@@ -28,7 +28,7 @@ Dki5KH1XWMQR-MYl-jyNBoh54zmGNjlON6_sDBROhBhzl8DJ7cw2FaslOb-HhRAA5OvOUzsxSlROfgJt
 
 ## Schema and size
 
-The token depends on the slot numbering of Orbit64, which is still a draft. A stored identifier therefore carries the name of that convention, `orbit64-Nxn-draft@1` (N is the size), including a 5×5×5. The identifier is the color framed V2 token `convert` writes, 42 characters on a 5×5×5. `-v` prints the token with the schema name and the size; `--format json` writes one JSON object with the same data:
+The token depends on the slot numbering of Orbit64, which is still a draft. A stored identifier therefore carries the name of that convention: `orbit64-Nxn-draft@1` for every size except 5×5×5, and `orbit64-5x5-draft@2` for a 5×5×5. The identifier is the color framed V2 token `convert` writes, 42 characters on a 5×5×5. A 5×5×5 identifier stored under `orbit64-5x5-draft@1` is 43 characters, and `canon` does not read that string. Rebuild it from the original cube (facelets, colors, or the scramble). The new line is the 42-character token, stored with `orbit64-5x5-draft@2`. `-v` prints the token with the schema name and the size; `--format json` writes one JSON object with the same data:
 
 ```sh
 cubacle canon -v -s "R U"

@@ -401,7 +401,8 @@ fn rows(kind: &str) -> Vec<Vec<&'static str>> {
 }
 
 /// The shared conformance suite. Sizes other than 5 keep the flix-orbit64
-/// v0.9.0 tokens. Size 5 rows are the color framed V2 tokens of those cubes.
+/// v0.9.0 tokens and the pinned failures. Size 5 rows are local V2-framed
+/// vectors of those cubes, written with `orbit64::encode`.
 #[test]
 fn every_reference_vector_gives_the_reference_token() {
     let (tokens, facelets) = (rows("token"), rows("facelets"));
@@ -417,7 +418,15 @@ fn every_reference_vector_gives_the_reference_token() {
         assert_eq!(token(&cube).as_str(), row[3], "facelets {}", row[2]);
         assert_eq!(canonical_text(row[2]).unwrap().as_str(), row[3]);
     }
-    assert_eq!(schema_name(5), "orbit64-5x5-draft@1");
+}
+
+/// A 5×5 identifier is a new length, so it is not stored under draft@1.
+#[test]
+fn a_5x5_identifier_uses_the_second_schema() {
+    assert_eq!(schema_name(5), "orbit64-5x5-draft@2");
+    for size in [2, 3, 4, 6, 7] {
+        assert_eq!(schema_name(size), format!("orbit64-{size}x{size}-draft@1"));
+    }
 }
 
 #[test]
